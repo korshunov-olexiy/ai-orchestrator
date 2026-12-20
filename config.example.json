@@ -1,0 +1,77 @@
+{
+  "ui": {
+    "mode": "compact",
+    "theme": "default",
+    "color": true,
+    "animations": true,
+    "ascii": false,
+    "status_items": ["project", "agent", "task", "model", "priority", "mcp", "access", "time"],
+    "show_quota": true,
+    "show_context": true,
+    "show_tools": true,
+    "show_previews": true
+  },
+  "usage": {"enabled": true, "refresh_seconds": 180, "warning_thresholds": [30, 15, 5, 0]},
+  "agents": {
+    "codex": {
+      "command": [
+        "codex"
+      ],
+      "expected_version": "0.177.3",
+      "extra_args": [],
+      "env": {}
+    },
+    "agy": {
+      "command": [
+        "agy"
+      ],
+      "expected_version": "1.5.25",
+      "extra_args": [],
+      "env": {}
+    }
+  },
+  "order": [
+    "codex",
+    "agy"
+  ],
+  "routing_policy": {"mode": "fixed", "reserve_percent": 15, "switch_margin_percent": 20, "auto_reasoning": true, "max_reasoning": "high", "model_preferences": {}},
+  "workflow_routes": {},
+  "role_limits": {},
+  "independent_review_required": false,
+  "timeout_seconds": 7200,
+  "quota_cooldown_seconds": 21600,
+  "rate_limit_cooldown_seconds": 300,
+  "max_attempts": 8,
+  "preflight": [],
+  "full_access": true,
+  "auto_wait": true,
+  "wait_seconds": 604800,
+  "history": {},
+  "agy_quota_family": null,
+  "live_output": true,
+  "require_mcp": false,
+  "bridge": {
+    "auto_start": true,
+    "startup_seconds": 15
+  },
+  "agy_auto_models": true,
+  "agy_model_preferences": {
+    "Gemini Models": [],
+    "Claude and GPT models": []
+  },
+  "auto_recover_compaction": true,
+  "network_retries": 2,
+  "model_cache_seconds": 900,
+  "heartbeat_seconds": 60,
+  "context_tokens": 8000,
+  "auto_resume": true,
+  "language": "uk",
+  "mode": "failover",
+  "quota_ttl": 120,
+  "log_keep": 40,
+  "storage_budget": 2147483648,
+  "index_extensions": ["py", "kt", "kts", "java", "js", "jsx", "ts", "tsx", "c", "h", "cpp", "hpp", "php", "rs", "go", "sql", "md", "json", "xml", "yaml", "yml", "toml", "ini", "cfg", "conf"],
+  "exclude": ["*.keystore", "*.p12", "*.pem"],
+  "job_log_bytes": 16777216,
+  "job_log_budget": 268435456
+}
