@@ -34,15 +34,18 @@ rx=re.compile(rb'-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|(?:gh[pousr]_|github_pa
 os.chdir(d/"frozen")
 # Local convenience launchers may already be tracked and contain private session IDs.
 private_launchers={'run_agy.sh','run_codex.sh'}
+screenshots={'docs/images/tui-narrow.png','docs/images/tui-wide.png'}
 names=[n for n in names if n not in private_launchers]
 files={}
 with zipfile.ZipFile(d/'archive','x',compression=zipfile.ZIP_DEFLATED) as z:
  for n in names:
   p=Path(n)
-  assert not p.is_symlink() and (n in ('.gitignore','LICENSE','config.example.json') or p.suffix in ('.md','.py','.sh') or n.startswith('docs/licenses/')),n
+  assert not p.is_symlink() and (n in ('.gitignore','LICENSE','config.example.json') or p.suffix in ('.md','.py','.sh') or n.startswith('docs/licenses/') or n in screenshots),n
   assert not any(x in ('.git','__pycache__','state-v6','logs','backups','sessions','graphify-out') for x in p.parts)
   assert not any(parent.is_symlink() for parent in p.parents)
   data=p.read_bytes()
+  if n in screenshots:
+   assert data.startswith(b'\x89PNG\r\n\x1a\n') and len(data)<2_000_000,n
   if p.suffix=='.py':compile(data,n,'exec')
   assert not rx.search(data),n
   files[n]=hashlib.sha256(data).hexdigest()
